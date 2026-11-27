@@ -21,6 +21,7 @@
     "@perplexdotgg/bounce": "1.10.0",
     "cannon-es": "0.20.0",
     "crashcat": "0.0.5",
-    "physx-js-webidl": "2.9.1"
+    "physx-js-webidl": "2.9.1",
+    "tumble.js": "0.0.0-canary-20261123-89d3af2b"
   }
 }

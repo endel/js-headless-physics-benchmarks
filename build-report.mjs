@@ -35,6 +35,7 @@ const engines = {
   "physx-pgs": ["PhysX", "PhysX", true, "Published npm build with its default PGS solver. It refuses to start under Node, so it is given browser globals during start-up. Its binding has no closest-hit raycast: all hits are fetched and the nearest picked in JS."],
   "physx-tgs": ["PhysX, TGS solver", "PhysX", false, "Same build as PhysX with the TGS solver."],
   "havok": ["Havok", "Havok", true, "Published npm build. Closed source; solver settings are not exposed."],
+  "tumble": ["tumble", "tumble", true, "Published npm canary build; the engine is pre-release."],
   "crashcat": ["crashcat", "crashcat", true, "Pure JavaScript."],
   "bounce": ["bounce", "bounce", true, "Pure JavaScript."],
   "cannon-es": ["cannon-es", "cannon-es", true, "Pure JavaScript, unmaintained since 2022. Given its sweep-and-prune broadphase instead of the all-pairs default. No convex hull scene."],
@@ -208,7 +209,7 @@ ul { margin: 0; padding-left: 20px; max-width: 72ch; display: grid; gap: 8px; }
     <details open>
       <summary>How to read this</summary>
       <div><ul>
-        <li>Every engine runs single-threaded at a fixed 1/60 s step with sleeping off, except in the sleep scene. Each number is the fastest of three fresh Node processes, run interleaved, each after a discarded warm-up world.</li>
+        <li>Every engine runs single-threaded at a fixed 1/60 s step with sleeping off, except in the sleep scene. Each number is the fastest of three fresh Node processes, run interleaved, each after a discarded warm-up world. Engines added later are measured in their own run and say so in the engine list.</li>
         <li>Solver effort is not equalised. Each engine runs its own default iteration counts, because the counts mean different things in different solvers. A faster step can partly come from doing less work per step.</li>
         <li>Box3D is driven through a thin C shim rather than the <code>@endel/box3d</code> bindings, so its numbers are the engine's, not the package's.</li>
         <li>Memory is how much the Node process grew from before the engine loaded to the end of the 5,120-box run. It includes the engine's own code and varies between runs, so read it as rough.</li>
@@ -231,7 +232,8 @@ const kindOf = Object.fromEntries(D.engines.map((e) => [e.engine, e.kind]));
 const label = (e) => D.engineInfo[e]?.[0] ?? e, family = (e) => D.engineInfo[e]?.[1] ?? e, isMain = (e) => D.engineInfo[e]?.[2] ?? true;
 // colour follows the engine family, in a fixed order, whoever happens to win
 const families = [...new Set(Object.values(D.engineInfo).map((i) => i[1]))];
-const colour = (fam) => "var(--c" + (families.indexOf(fam) + 1) + ")";
+// eight hues is the palette's limit; families past it share the muted ink
+const colour = (fam) => (families.indexOf(fam) < 8 ? "var(--c" + (families.indexOf(fam) + 1) + ")" : "var(--muted)");
 const stepScenes = Object.keys(D.sceneInfo).filter((s) => D.scenes.some((r) => r.scene === s));
 const cell = (scene, engine) => D.scenes.find((r) => r.scene === scene && r.engine === engine);
 const fmt = (v) => (v == null ? "–" : v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v >= 1 ? v.toFixed(2) : v.toFixed(3));
@@ -374,7 +376,7 @@ $("repo").href = D.repo;
 $("repo").textContent = D.repo.replace("https://", "");
 
 $("engines").innerHTML = "<thead><tr><th>Engine</th><th>Kind</th><th>Version</th><th>Solver effort per step</th><th>Notes</th></tr></thead><tbody>" +
-  D.engines.map((e) => "<tr><td>" + esc(label(e.engine)) + "</td><td>" + (e.kind === "js" ? "JavaScript" : "WebAssembly") + "</td><td>" + esc(e.version) + "</td><td>" + esc(e.settings) + "</td><td>" + esc(D.engineInfo[e.engine]?.[3] ?? "") + "</td></tr>").join("") + "</tbody>";
+  D.engines.map((e) => "<tr><td>" + esc(label(e.engine)) + "</td><td>" + (e.kind === "js" ? "JavaScript" : "WebAssembly") + "</td><td>" + esc(e.version) + "</td><td>" + esc(e.settings) + "</td><td>" + esc((D.engineInfo[e.engine]?.[3] ?? "") + (D.merged?.[e.engine] ? " Measured in a later run on the same machine, " + D.merged[e.engine] + ". " + (D.mergedNotes?.[e.engine] ?? "") : "")) + "</td></tr>").join("") + "</tbody>";
 
 for (const id of ["mode-ms", "mode-x"]) $(id).addEventListener("click", () => {
   mode = id === "mode-x" ? "x" : "ms";

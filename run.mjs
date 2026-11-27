@@ -1,4 +1,5 @@
-// usage: node run.mjs [load|scenes|all] [--engines a,b] [--scenes a,b] [--kind wasm|js] [--rounds n] [--timeout s]
+// usage: node run.mjs [load|scenes|all] [--engines a,b] [--scenes a,b] [--kind wasm|js] [--rounds n] [--timeout s] [--merge]
+// --merge folds a run of some engines into results/latest.json, replacing only their rows
 import { execFile } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { cpus } from "node:os";
@@ -66,7 +67,22 @@ if (what !== "load") {
 
 // only a complete run replaces the published results
 const complete = what === "all" && !opt("engines") && !opt("scenes") && !kind;
+const merge = args.includes("--merge");
+if (merge && (what !== "all" || opt("scenes"))) throw new Error("--merge needs a run of every scene and the load test");
 mkdirSync("results", { recursive: true });
-const name = complete ? "latest" : "partial";
-writeFileSync(`results/${name}.json`, JSON.stringify(results, null, 2));
-writeFileSync(`results/${name}.log`, lines.join("\n").trimStart() + "\n");
+if (merge) {
+  const latest = JSON.parse(readFileSync("results/latest.json", "utf8"));
+  const fresh = (rows) => [...rows.filter((r) => !engineNames.includes(r.engine)), ...results[rows === latest.load ? "load" : "scenes"]];
+  const order = Object.keys(engines), byOrder = (a, b) => order.indexOf(a.engine) - order.indexOf(b.engine);
+  const sceneOrder = Object.keys(scenes);
+  latest.engines = [...latest.engines.filter((e) => !engineNames.includes(e.engine)), ...info].sort(byOrder);
+  latest.load = fresh(latest.load).sort(byOrder);
+  latest.scenes = fresh(latest.scenes).sort((a, b) => sceneOrder.indexOf(a.scene) - sceneOrder.indexOf(b.scene) || byOrder(a, b));
+  latest.merged = { ...latest.merged, ...Object.fromEntries(engineNames.map((e) => [e, results.date])) };
+  writeFileSync("results/latest.json", JSON.stringify(latest, null, 2));
+  writeFileSync(`results/merged-${engineNames.join("+")}.log`, lines.join("\n").trimStart() + "\n");
+} else {
+  const name = complete ? "latest" : "partial";
+  writeFileSync(`results/${name}.json`, JSON.stringify(results, null, 2));
+  writeFileSync(`results/${name}.log`, lines.join("\n").trimStart() + "\n");
+}

@@ -58,6 +58,12 @@
       "settings": "defaults (not exposed)"
     },
     {
+      "engine": "tumble",
+      "kind": "wasm",
+      "version": "0.0.0-canary-20261123-89d3af2b",
+      "settings": "10 velocity + 2 position iterations"
+    },
+    {
       "engine": "crashcat",
       "kind": "js",
       "version": "0.0.5",
@@ -148,6 +154,14 @@
       "init": 13.524000000000001,
       "firstStep": 6.448374999999999,
       "total": 22.196208
+    },
+    {
+      "engine": "tumble",
+      "minTotal": 24.599459,
+      "import": 18.038416,
+      "init": 7.081165999999996,
+      "firstStep": 3.8062500000000057,
+      "total": 29.033667
     },
     {
       "engine": "crashcat",
@@ -381,6 +395,29 @@
       "rayFractions": null,
       "rssMB": 62.453125,
       "spread": 1.0043106616797735
+    },
+    {
+      "engine": "tumble",
+      "scene": "pyramid-1275",
+      "bodies": 1275,
+      "steps": 300,
+      "build": 4.331166999999937,
+      "mean": 6.539609443333334,
+      "p50": 6.30074999999988,
+      "p95": 8.536292000000003,
+      "max": 24.32683300000008,
+      "settled": 6.009164540000022,
+      "readEach": 0.1721416999999974,
+      "readBulk": null,
+      "escaped": 0,
+      "minY": 0.48683351278305054,
+      "maxY": 49.31086730957031,
+      "meanY": 16.746166581242694,
+      "rayUs": null,
+      "rayHits": null,
+      "rayFractions": null,
+      "rssMB": 29.140625,
+      "spread": 1.4380120986562503
     },
     {
       "engine": "crashcat",
@@ -659,6 +696,29 @@
       "spread": 1.034790944612268
     },
     {
+      "engine": "tumble",
+      "scene": "boxes-1024",
+      "bodies": 1024,
+      "steps": 400,
+      "build": 3.496333000000007,
+      "mean": 1.3119003125,
+      "p50": 1.328708000000006,
+      "p95": 1.6102919999999585,
+      "max": 2.0535409999999956,
+      "settled": 1.4763404699999945,
+      "readEach": 0.15043749999999817,
+      "readBulk": null,
+      "escaped": 0,
+      "minY": 0.48005568981170654,
+      "maxY": 3.4625072479248047,
+      "meanY": 1.9701929066795856,
+      "rayUs": null,
+      "rayHits": null,
+      "rayFractions": null,
+      "rssMB": 38.578125,
+      "spread": 2.01373460874147
+    },
+    {
       "engine": "crashcat",
       "scene": "boxes-1024",
       "bodies": 1024,
@@ -935,6 +995,29 @@
       "spread": 1.0927482301757612
     },
     {
+      "engine": "tumble",
+      "scene": "boxes-5120",
+      "bodies": 5120,
+      "steps": 400,
+      "build": 9.36604200000005,
+      "mean": 12.6644009375,
+      "p50": 12.900624999999764,
+      "p95": 20.118499999999585,
+      "max": 52.81770800000004,
+      "settled": 16.58585491999994,
+      "readEach": 0.2663312499999847,
+      "readBulk": null,
+      "escaped": 0,
+      "minY": 0.4771941006183624,
+      "maxY": 19.171375274658203,
+      "meanY": 9.789105285832193,
+      "rayUs": null,
+      "rayHits": null,
+      "rayFractions": null,
+      "rssMB": 34.046875,
+      "spread": 1.5097046348150647
+    },
+    {
       "engine": "crashcat",
       "scene": "boxes-5120",
       "bodies": 5120,
@@ -1173,6 +1256,29 @@
       "rayFractions": null,
       "rssMB": 80.328125,
       "spread": 1.0142148005141334
+    },
+    {
+      "engine": "tumble",
+      "scene": "spheres-5120",
+      "bodies": 5120,
+      "steps": 400,
+      "build": 8.520916999999997,
+      "mean": 36.0598828125,
+      "p50": 36.61204199999884,
+      "p95": 66.70770799999991,
+      "max": 106.40395799999988,
+      "settled": 37.137658349999946,
+      "readEach": 0.2482062500000211,
+      "readBulk": null,
+      "escaped": 0,
+      "minY": 0.46851396560668945,
+      "maxY": 10.160722732543945,
+      "meanY": 4.669636808306677,
+      "rayUs": null,
+      "rayHits": null,
+      "rayFractions": null,
+      "rssMB": 40.109375,
+      "spread": 1.2774860624763713
     },
     {
       "engine": "crashcat",
@@ -1415,6 +1521,29 @@
       "spread": 1.246620919930335
     },
     {
+      "engine": "tumble",
+      "scene": "mixed-2048",
+      "bodies": 2048,
+      "steps": 400,
+      "build": 6.218958999999984,
+      "mean": 6.2751472925,
+      "p50": 6.467999999999847,
+      "p95": 8.987583000000086,
+      "max": 16.66150000000016,
+      "settled": 6.572462500000029,
+      "readEach": 0.19226459999999862,
+      "readBulk": null,
+      "escaped": 0,
+      "minY": 0.479974627494812,
+      "maxY": 7.486065864562988,
+      "meanY": 3.0730215266376035,
+      "rayUs": null,
+      "rayHits": null,
+      "rayFractions": null,
+      "rssMB": 27.1875,
+      "spread": 1.1063719385994
+    },
+    {
       "engine": "crashcat",
       "scene": "mixed-2048",
       "bodies": 2048,
@@ -1655,6 +1784,29 @@
       "spread": 1.1232255025565652
     },
     {
+      "engine": "tumble",
+      "scene": "hulls-2048",
+      "bodies": 2048,
+      "steps": 400,
+      "build": 27.211832999999956,
+      "mean": 16.494256562500002,
+      "p50": 16.54229200000009,
+      "p95": 25.765625,
+      "max": 124.07662500000015,
+      "settled": 17.29771877999998,
+      "readEach": 0.20858750000002146,
+      "readBulk": null,
+      "escaped": 0,
+      "minY": 0.04335057735443115,
+      "maxY": 2.468987226486206,
+      "meanY": 0.9125767258701671,
+      "rayUs": null,
+      "rayHits": null,
+      "rayFractions": null,
+      "rssMB": 25.59375,
+      "spread": 1.113704566519471
+    },
+    {
       "engine": "crashcat",
       "scene": "hulls-2048",
       "bodies": 2048,
@@ -1893,6 +2045,29 @@
       "rayFractions": null,
       "rssMB": 40.671875,
       "spread": 1.1396290371345374
+    },
+    {
+      "engine": "tumble",
+      "scene": "stacks-3200",
+      "bodies": 3200,
+      "steps": 300,
+      "build": 6.077207999999985,
+      "mean": 4.40052014,
+      "p50": 4.344499999999925,
+      "p95": 5.1056670000000395,
+      "max": 7.800666000000092,
+      "settled": 4.260552510000009,
+      "readEach": 0.31784375000000864,
+      "readBulk": null,
+      "escaped": 0,
+      "minY": 0.49842673540115356,
+      "maxY": 7.4925642013549805,
+      "meanY": 3.994586444031447,
+      "rayUs": null,
+      "rayHits": null,
+      "rayFractions": null,
+      "rssMB": 31.515625,
+      "spread": 1.4637204970653006
     },
     {
       "engine": "crashcat",
@@ -2153,6 +2328,29 @@
       "spread": 1.113539178293774
     },
     {
+      "engine": "tumble",
+      "scene": "city-10k-static",
+      "bodies": 512,
+      "steps": 300,
+      "build": 19.66837500000001,
+      "mean": 0.6147266666666666,
+      "p50": 0.5884159999999952,
+      "p95": 1.2858329999999967,
+      "max": 2.7150000000000034,
+      "settled": 0.5862808700000011,
+      "readEach": 0.12024999999999864,
+      "readBulk": null,
+      "escaped": 0,
+      "minY": 0.3799912631511688,
+      "maxY": 6.363619327545166,
+      "meanY": 2.207319641544018,
+      "rayUs": null,
+      "rayHits": null,
+      "rayFractions": null,
+      "rssMB": 61.171875,
+      "spread": 1.1622647518138143
+    },
+    {
       "engine": "crashcat",
       "scene": "city-10k-static",
       "bodies": 512,
@@ -2411,6 +2609,29 @@
       "spread": 1.4611607373837863
     },
     {
+      "engine": "tumble",
+      "scene": "resting-5120-sleep",
+      "bodies": 5120,
+      "steps": 300,
+      "build": 9.055749999999989,
+      "mean": 0.7928505566666666,
+      "p50": 0.02149999999994634,
+      "p95": 5.235082999999975,
+      "max": 67.309458,
+      "settled": 0.0250316399999997,
+      "readEach": 0.23912704999999618,
+      "readBulk": null,
+      "escaped": 0,
+      "minY": 0.5000000596046448,
+      "maxY": 0.5000000596046448,
+      "meanY": 0.5000000596046448,
+      "rayUs": null,
+      "rayHits": null,
+      "rayFractions": null,
+      "rssMB": 59.984375,
+      "spread": 1.0311725033915282
+    },
+    {
       "engine": "crashcat",
       "scene": "resting-5120-sleep",
       "bodies": 5120,
@@ -2667,6 +2888,29 @@
       "rayFractions": null,
       "rssMB": 55.59375,
       "spread": 1.1425956999559057
+    },
+    {
+      "engine": "tumble",
+      "scene": "chains-2048",
+      "bodies": 2048,
+      "steps": 400,
+      "build": 8.247291999999987,
+      "mean": 2.1302621875,
+      "p50": 1.9936249999999518,
+      "p95": 2.789250000000038,
+      "max": 10.657792000000029,
+      "settled": 2.04400624,
+      "readEach": 0.17897710000000872,
+      "readBulk": null,
+      "escaped": 0,
+      "minY": 18.976842880249023,
+      "maxY": 29.520408630371094,
+      "meanY": 23.20611196756363,
+      "rayUs": null,
+      "rayHits": null,
+      "rayFractions": null,
+      "rssMB": 31.671875,
+      "spread": 1.030052345375914
     },
     {
       "engine": "crashcat",
@@ -2945,6 +3189,29 @@
       "spread": 1.137040916309086
     },
     {
+      "engine": "tumble",
+      "scene": "raycast-city",
+      "bodies": 512,
+      "steps": 60,
+      "build": 16.781999999999996,
+      "mean": 0.14038193333333335,
+      "p50": 0.11999999999999034,
+      "p95": 0.19166699999999537,
+      "max": 1.1196249999999992,
+      "settled": 0.13962361666666703,
+      "readEach": 0.1102145500000006,
+      "readBulk": null,
+      "escaped": 0,
+      "minY": 5.074556827545166,
+      "maxY": 14.991414070129395,
+      "meanY": 10.27643427439034,
+      "rayUs": 0.6828716600000001,
+      "rayHits": 9897,
+      "rayFractions": 4203.2527609867975,
+      "rssMB": 60.828125,
+      "spread": 1.4282712780229552
+    },
+    {
       "engine": "crashcat",
       "scene": "raycast-city",
       "bodies": 512,
@@ -2995,5 +3262,11 @@
       "scene": "raycast-city",
       "error": "crashed"
     }
-  ]
+  ],
+  "merged": {
+    "tumble": "2026-11-27"
+  },
+  "mergedNotes": {
+    "tumble": "Box3D and Jolt, re-measured alongside it as controls, ran about 5% slower than in the main run (up to 34% on the big sphere pile), so these numbers are slightly pessimistic."
+  }
 }

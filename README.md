@@ -14,6 +14,7 @@ cost of stepping a world on a server, and of everything a server does around the
 | [Jolt](https://github.com/jrouwe/JoltPhysics.js) | WASM | built here, single-threaded with SIMD |
 | [PhysX](https://github.com/fabmax/physx-js-webidl) | WASM | npm, PGS and TGS solvers |
 | [Havok](https://www.npmjs.com/package/@babylonjs/havok) | WASM | npm |
+| [tumble](https://github.com/isaac-mason/tumble) | WASM | npm canary |
 | [crashcat](https://github.com/isaac-mason/crashcat) | JS | npm |
 | [bounce](https://codeberg.org/perplexdotgg/bounce) | JS | npm |
 | [cannon-es](https://github.com/pmndrs/cannon-es) | JS | npm |
@@ -37,6 +38,13 @@ npm install
 npm run bench            # everything; about an hour
 npm run report           # results/latest.json -> site/index.html
 npm run publish-report   # rebuild the page and push it to gh-pages
+```
+
+To add or re-measure some engines without repeating everything, merge a run of just
+those into the published results:
+
+```sh
+node run.mjs all --merge --engines tumble
 ```
 
 A partial run takes filters, and writes `results/partial.json` so it never replaces

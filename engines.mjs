@@ -501,6 +501,63 @@ function wrapCrashcat(c) {
   };
 }
 
+function wrapTumble(t) {
+  const collector = t.createClosestCastRayCollector(), raySettings = t.createDefaultCastRaySettings();
+  const p = [0, 0, 0];
+  return {
+    createWorld({ sleep = false } = {}) {
+      const settings = t.createWorldSettings();
+      settings.gravity = [0, GRAVITY, 0];
+      settings.sleeping.allowSleeping = sleep;
+      const moving = t.addObjectLayer(settings, t.addBroadphaseLayer(settings));
+      const fixed = t.addObjectLayer(settings, t.addBroadphaseLayer(settings));
+      t.enableCollision(settings, moving, moving);
+      t.enableCollision(settings, moving, fixed);
+      const world = t.createWorld(settings);
+      const bodies = [];
+      const add = (dyn, x, y, z, shape) => {
+        const id = t.rigidBody.create(world, {
+          shape,
+          motionType: dyn ? t.MotionType.DYNAMIC : t.MotionType.STATIC,
+          objectLayer: dyn ? moving : fixed,
+          position: [x, y, z],
+          quaternion: [0, 0, 0, 1],
+          friction: FRICTION,
+          restitution: 0,
+          allowSleeping: sleep,
+        });
+        if (dyn) bodies.push(id);
+        return id;
+      };
+      return {
+        addBox: (dyn, x, y, z, hx, hy, hz) =>
+          add(dyn, x, y, z, t.box.create({ halfExtents: [hx, hy, hz], convexRadius: Math.min(0.05, hx, hy, hz), density: DENSITY })),
+        addSphere: (dyn, x, y, z, r) => add(dyn, x, y, z, t.sphere.create({ radius: r, density: DENSITY })),
+        addHull: (dyn, x, y, z, points) => add(dyn, x, y, z, t.convexHull.create({ positions: Array.from(points), convexRadius: 0.05, density: DENSITY })),
+        addAnchor: (x, y, z) => add(false, x, y, z, t.sphere.create({ radius: 0.01 })),
+        addJoint: (a, b, x, y, z) => void t.pointConstraint.create(world, a, b, { pointA: [x, y, z], pointB: [x, y, z] }),
+        raycast(ox, oy, oz, dx, dy, dz) {
+          const length = Math.hypot(dx, dy, dz);
+          collector.reset();
+          t.castRay(world, collector, raySettings, [ox, oy, oz], [dx / length, dy / length, dz / length], length);
+          return collector.hit.status === t.CastRayStatus.COLLIDING ? collector.hit.fraction : -1;
+        },
+        step: () => t.updateWorld(world, undefined, DT),
+        count: () => bodies.length,
+        readEach(out) {
+          for (let i = 0; i < bodies.length; i++) {
+            t.rigidBody.getPosition(p, world, bodies[i]);
+            out[i * 3] = p[0];
+            out[i * 3 + 1] = p[1];
+            out[i * 3 + 2] = p[2];
+          }
+        },
+        destroy: () => t.destroyWorld(world),
+      };
+    },
+  };
+}
+
 function wrapBounce(B) {
   return {
     createWorld({ sleep = false } = {}) {
@@ -598,6 +655,17 @@ const physx = (solver, settings) => ({
   },
 });
 
+const tumble = {
+  kind: "wasm",
+  pkg: "tumble.js",
+  settings: "10 velocity + 2 position iterations",
+  import: () => import("tumble.js"),
+  init: async (mod) => {
+    await mod.init({ wasm: await wasmBytes("tumble.js/tumble.wasm") });
+    return wrapTumble(mod);
+  },
+};
+
 const havok = {
   kind: "wasm",
   pkg: "@babylonjs/havok",
@@ -625,6 +693,7 @@ export const engines = {
   "physx-pgs": physx("ePGS", "PGS, 4 position + 1 velocity iterations"),
   "physx-tgs": physx("eTGS", "TGS, 4 position + 1 velocity iterations"),
   "havok": havok,
+  "tumble": tumble,
   "crashcat": js("crashcat", wrapCrashcat, "10 velocity + 2 position iterations"),
   "bounce": js("@perplexdotgg/bounce", wrapBounce, "defaults"),
   "cannon-es": js("cannon-es", wrapCannon, "10 solver iterations, SAP broadphase", ["hull"]),
