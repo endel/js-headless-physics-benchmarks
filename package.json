@@ -1,0 +1,26 @@
+{
+  "name": "js-headless-physics-benchmarks",
+  "private": true,
+  "description": "Physics engines for JavaScript, benchmarked in Node with no renderer attached",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "bench": "node run.mjs",
+    "report": "node build-report.mjs",
+    "publish-report": "./publish-report.sh",
+    "build": "./build-box3d.sh && ./build-jolt.sh"
+  },
+  "dependencies": {
+    "@babylonjs/havok": "1.3.14",
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "@dimforge/rapier3d-deterministic-compat": "0.21.0",
+    "@dimforge/rapier3d-simd-compat": "0.21.0",
+    "@perplexdotgg/bounce": "1.10.0",
+    "cannon-es": "0.20.0",
+    "crashcat": "0.0.5",
+    "physx-js-webidl": "2.9.1"
+  }
+}
